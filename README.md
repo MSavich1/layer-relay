@@ -12,6 +12,8 @@ You need Figma Desktop, [Node.js 22 or later](https://nodejs.org/) and an MCP cl
 2. Extract the ZIP to a folder you can leave in place. Keep `manifest.json`, `code.js` and `ui.html` together.
 3. Open a design file in **Figma Desktop**. Choose **Plugins → Development → Import plugin from manifest…** and select `manifest.json` from the extracted folder.
 
+**Updating from 0.1.0?** Close Layer Relay in Figma. Replace the three files in the folder you originally imported, then reopen the plugin. Your MCP configuration stays the same.
+
 ## 2. Configure one MCP client
 
 Choose **one** example below. The client starts the local MCP server over stdio and downloads it from npm on first use. You don't need to start a separate terminal process.
@@ -76,7 +78,7 @@ In your client's MCP settings, add `figma` under `mcpServers`.
 ## 3. Connect and test
 
 1. Save your config and restart the MCP client. Keep it open.
-2. In your Figma file, choose **Plugins → Development → Layer Relay**. Turn on the switch at the top left and wait for **Подключено** (Connected).
+2. In your Figma file, choose **Plugins → Development → Layer Relay**. Turn on the switch at the top left and wait for **Connected**.
 3. Select a frame and ask your agent to try this prompt.
 
 > Use the figma MCP server to call get_context. Tell me the name of the selected frame and describe its layout using get_tree.
@@ -86,7 +88,7 @@ In your client's MCP settings, add `figma` under `mcpServers`.
 ## Everyday use
 
 - **Minimize** leaves the connection active. Click the status dot to restore the window. Green means connected, amber means waiting, and gray means off.
-- **Ожидание сервера** (Waiting for server) means the plugin is retrying. Check that the `figma` server is enabled in your client. Only one MCP server can use port 3055 at a time. If your client starts servers on demand, ask the agent to call `get_context`.
+- **Waiting for server** means the plugin is retrying. Check that the `figma` server is enabled in your client. Only one MCP server can use port 3055 at a time. If your client starts servers on demand, ask the agent to call `get_context`.
 - **Multiple files** — Open Layer Relay in up to four files and enable the connection in each. Ask the agent to list the documents with `get_context` and use the correct `documentId` for each request.
 
 ## Privacy and support
